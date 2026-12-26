@@ -111,6 +111,10 @@
   };
 
   services = {
+    # part 1
+    resolved.enable = false;
+    # part 2
+    unbound.enable = true;
     tailscale = {
       enable = true;
       openFirewall = true;
@@ -210,11 +214,17 @@
     enable = true;
     fqdn = "whiro.scannedinavian.com";
     domains = [ "scannedinavian.com" ]; # "scannedinavian.net" "scannedinavian.com" "erisson.org" ];
+    listeners = {
+      # enableImap = true;
+      # enableImapSsl = true;
+      # enableSubmission = true;
+      # enableSubmissionSsl = true;
+      imap.enable = true;
+      imaps.enable = true;
+      submissions.enable = true;
+      submission.enable = true;
+    };
 
-    enableSubmission = true;
-    enableSubmissionSsl = true;
-    enableImapSsl = true;
-    enableImap = true;
     sendingFqdn = "scannedinavian.com";
 
     # A list of all login accounts. To create the password hashes, use
